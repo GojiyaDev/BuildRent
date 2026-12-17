@@ -1,0 +1,128 @@
+/* ============================================================
+   BuildRent — admin extras (shared with customer modals)
+   ============================================================ */
+
+.customer-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+  padding: 15px 17px;
+  margin-bottom: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fafbfc;
+}
+
+.customer-profile-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.customer-profile-grid__wide {
+  grid-column: 1 / -1;
+}
+
+.customer-profile-grid span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.customer-profile-grid span svg {
+  color: var(--accent-dark);
+}
+
+.customer-profile-grid strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.admin-customer-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-customer-cell > div {
+  min-width: 0;
+}
+
+.admin-customer-cell strong {
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.admin-customer-cell small {
+  margin-top: 1px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.inquiry-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 20px;
+  padding: 15px 17px;
+  margin-bottom: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fafbfc;
+}
+
+.inquiry-meta > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.inquiry-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.inquiry-meta strong,
+.inquiry-meta a {
+  font-size: 0.87rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.inquiry-meta a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+.inquiry-message {
+  padding: 15px 17px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--steel);
+  font-size: 0.91rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

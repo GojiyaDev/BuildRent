@@ -1,0 +1,501 @@
+/* ============================================================
+   BuildRent — rental invoice document
+   ============================================================ */
+
+.invoice-page {
+  min-height: 70vh;
+  padding: 26px 0 48px;
+  background: #eef1f4;
+}
+
+.invoice-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.invoice-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.invoice-sheet {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 36px 40px 28px;
+  background: #fff;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  box-shadow: 0 14px 38px rgba(16, 24, 34, 0.1);
+  color: #1f2933;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.invoice-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 14px;
+  padding-bottom: 16px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.invoice-head__brand {
+  flex: 1;
+  min-width: 0;
+}
+
+.invoice-head__brand .brand-logo {
+  margin-bottom: 10px;
+}
+
+.invoice-head__brand .brand-logo__mark {
+  width: 36px;
+  height: 36px;
+}
+
+.invoice-head__brand .brand-logo__text strong {
+  font-size: 1.55rem;
+}
+
+.invoice-company {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.invoice-company strong {
+  margin-bottom: 2px;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.invoice-head__title {
+  width: 240px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.invoice-kicker {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.invoice-head__title h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.invoice-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+}
+
+.invoice-meta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10.5px;
+}
+
+.invoice-meta dt {
+  margin: 0;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.invoice-meta dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.invoice-status {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.invoice-status--paid {
+  background: #e9f8ef;
+  border-color: #c5ebd4;
+  color: #15703c;
+}
+
+.invoice-status--pending,
+.invoice-status--partially-paid {
+  background: #fff4df;
+  border-color: #f0d7a5;
+  color: #8a5600;
+}
+
+.invoice-status--failed {
+  background: #fdeeed;
+  border-color: #f4c7c3;
+  color: #a3221a;
+}
+
+.invoice-notice {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.invoice-notice--danger {
+  background: #fdeeed;
+  border-color: #f4c7c3;
+  color: #8f1d15;
+}
+
+.invoice-notice--warning {
+  background: #fff8e8;
+  border-color: #f0d7a5;
+  color: #7b4d00;
+}
+
+.invoice-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.invoice-party {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 13px;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.invoice-party h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-body);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.invoice-party strong {
+  margin-bottom: 2px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.invoice-rental-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 12px;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: #f9fafb;
+  overflow: hidden;
+}
+
+.invoice-rental-strip > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border-right: 1px solid #dfe3e8;
+  min-width: 0;
+}
+
+.invoice-rental-strip > div:last-child {
+  border-right: 0;
+}
+
+.invoice-rental-strip span {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.invoice-rental-strip strong {
+  font-size: 11px;
+  color: var(--ink);
+}
+
+.invoice-table {
+  width: 100%;
+  margin-bottom: 12px;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.invoice-table th {
+  padding: 8px 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.invoice-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+  line-height: 1.45;
+  color: #374151;
+}
+
+.invoice-table tbody strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.invoice-table .col-no {
+  width: 28px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.invoice-table .col-amount {
+  width: 112px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.invoice-table tfoot td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 500;
+  color: #374151;
+}
+
+.invoice-table tfoot td:first-child {
+  text-align: right;
+}
+
+.invoice-table tfoot .invoice-grand td {
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  background: #fdf6e7;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.invoice-table tfoot .invoice-due td {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.invoice-words {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: #f9fafb;
+  font-size: 10.5px;
+}
+
+.invoice-words span {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.invoice-words strong {
+  color: var(--ink);
+}
+
+.invoice-notes {
+  margin-bottom: 14px;
+}
+
+.invoice-notes h3 {
+  margin: 0 0 5px;
+  font-family: var(--font-body);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.invoice-notes ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.invoice-notes li {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.invoice-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-top: 13px;
+  border-top: 1px solid #dfe3e8;
+}
+
+.invoice-foot > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.invoice-foot span {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.invoice-foot strong {
+  display: block;
+  font-size: 11px;
+  color: var(--ink);
+}
+
+.invoice-foot p {
+  margin: 2px 0 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.invoice-sign {
+  width: 220px;
+  flex-shrink: 0;
+  text-align: left;
+}
+
+.invoice-sign__line {
+  height: 38px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #6b7280;
+}
+
+.invoice-sign strong {
+  font-size: 10.5px;
+}
+
+.invoice-computer-note {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 9px;
+  color: #6b7280;
+}
+
+.invoice-footnote {
+  max-width: 760px;
+  margin: 16px auto 0;
+  text-align: center;
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.invoice-sheet a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 820px) {
+  .invoice-page {
+    padding: 16px 0 36px;
+  }
+  .invoice-sheet {
+    padding: 22px 16px 20px;
+  }
+  .invoice-head {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .invoice-head__title {
+    width: 100%;
+    text-align: left;
+  }
+  .invoice-parties {
+    grid-template-columns: 1fr;
+  }
+  .invoice-rental-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .invoice-rental-strip > div:nth-child(2) {
+    border-right: 0;
+  }
+  .invoice-rental-strip > div:nth-child(-n + 2) {
+    border-bottom: 1px solid #dfe3e8;
+  }
+  .invoice-table th,
+  .invoice-table td {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .invoice-table .col-amount {
+    width: 86px;
+  }
+  .invoice-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .invoice-sign {
+    width: 100%;
+  }
+  .invoice-toolbar__actions .btn {
+    flex: 1 1 auto;
+  }
+}

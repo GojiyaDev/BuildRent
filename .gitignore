@@ -1,0 +1,6 @@
+node_modules
+dist
+tsconfig.tsbuildinfo
+.freebuff
+*.log
+.DS_Store

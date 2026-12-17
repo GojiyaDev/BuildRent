@@ -1,0 +1,96 @@
+/* ============================================================
+   BuildRent — print rules (invoice and general pages)
+   ============================================================ */
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 11px;
+  }
+
+  .no-print,
+  .skip-link,
+  .topbar,
+  .site-header,
+  .site-footer,
+  .admin-sidebar,
+  .admin-topbar,
+  .admin-overlay,
+  .toast-stack,
+  .modal-layer,
+  .invoice-toolbar,
+  .invoice-footnote {
+    display: none !important;
+  }
+
+  .site-shell,
+  .site-main {
+    display: block !important;
+    min-height: 0 !important;
+    background: #fff !important;
+  }
+
+  .invoice-page {
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .invoice-page .container,
+  .invoice-page .container > div {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .invoice-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 10.5px !important;
+  }
+
+  .invoice-sheet .brand-logo__text strong {
+    color: var(--ink) !important;
+  }
+
+  .invoice-table tr,
+  .invoice-parties,
+  .invoice-rental-strip,
+  .invoice-words,
+  .invoice-foot {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .invoice-notes {
+    break-inside: auto;
+  }
+
+  .invoice-table thead {
+    display: table-header-group;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
