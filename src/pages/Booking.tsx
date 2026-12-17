@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { assetUrl } from '../utils/asset';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -463,7 +464,7 @@ export default function Booking() {
 
               {machine && !showPicker ? (
                 <div className="selected-machine">
-                  <img src={machine.images[0]} alt={machine.name} />
+                  <img src={assetUrl(machine.images[0])} alt={machine.name} />
                   <div className="selected-machine__body">
                     <div className="selected-machine__badges">
                       <StatusBadge status={getOperationalStatus(machine, bookings)} />
@@ -539,7 +540,7 @@ export default function Booking() {
                           <div className="col-md-6 col-xl-4" key={item.id}>
                             <article className={`picker-card${selected ? ' is-selected' : ''}${blocked ? ' is-blocked' : ''}`}>
                               <div className="picker-card__media">
-                                <img src={item.images[0]} alt={item.name} loading="lazy" />
+                                <img src={assetUrl(item.images[0])} alt={item.name} loading="lazy" />
                                 <StatusBadge status={status} />
                               </div>
                               <div className="picker-card__body">
@@ -774,7 +775,7 @@ export default function Booking() {
                   <div className="booking-side-card">
                     <span className="eyebrow">Live Estimate</span>
                     <div className="mini-machine">
-                      <img src={machine.images[0]} alt={machine.name} />
+                      <img src={assetUrl(machine.images[0])} alt={machine.name} />
                       <div>
                         <strong>{machine.name}</strong>
                         <span>{machine.id}</span>
@@ -1006,7 +1007,7 @@ export default function Booking() {
                     <span className="eyebrow">Total Payable</span>
                     <div className="side-total">{formatINR(pricing.total)}</div>
                     <div className="mini-machine">
-                      <img src={machine.images[0]} alt={machine.name} />
+                      <img src={assetUrl(machine.images[0])} alt={machine.name} />
                       <div>
                         <strong>{machine.name}</strong>
                         <span>

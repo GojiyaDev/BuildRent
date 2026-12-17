@@ -1,6 +1,7 @@
 import { Pencil } from 'lucide-react';
 import { ADDITIONAL_SERVICES } from '../data/constants';
 import type { CustomerDetails, Machine, MachineSnapshot, RentalDetails } from '../types';
+import { assetUrl } from '../utils/asset';
 import { formatDate, formatINR } from '../utils/format';
 
 interface BookingSummaryProps {
@@ -32,7 +33,7 @@ export default function BookingSummary({ machine, rental, customer, onEdit }: Bo
           ) : null}
         </header>
         <div className="summary-machine">
-          <img src={image} alt={machine.name} loading="lazy" />
+          <img src={assetUrl(image)} alt={machine.name} loading="lazy" />
           <div>
             <strong>{machine.name}</strong>
             <span>

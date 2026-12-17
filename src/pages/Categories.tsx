@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { assetUrl } from '../utils/asset';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -40,7 +41,7 @@ export default function Categories() {
                       className="category-card__media"
                       aria-label={`View ${category.name} machines`}
                     >
-                      <img src={category.image} alt={`${category.name} equipment`} loading="lazy" />
+                      <img src={assetUrl(category.image)} alt={`${category.name} equipment`} loading="lazy" />
                       <span className="category-card__badge">
                         {count} {count === 1 ? 'machine' : 'machines'}
                       </span>

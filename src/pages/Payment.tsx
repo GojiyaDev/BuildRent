@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { assetUrl } from '../utils/asset';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -677,7 +678,7 @@ export default function Payment() {
                     {booking.customer.companyName ? ` · ${booking.customer.companyName}` : ''}
                   </p>
                   <div className="mini-machine">
-                    <img src={booking.machine.image} alt={booking.machine.name} />
+                    <img src={assetUrl(booking.machine.image)} alt={booking.machine.name} />
                     <div>
                       <strong>{booking.machine.name}</strong>
                       <span>{booking.machine.id}</span>

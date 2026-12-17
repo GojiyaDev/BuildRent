@@ -1,5 +1,6 @@
 import { useId, useState, type ChangeEvent } from 'react';
 import { ImagePlus, LoaderCircle, Trash2, Upload } from 'lucide-react';
+import { assetUrl } from '../utils/asset';
 import { compressImageFile } from '../utils/files';
 
 interface ImageInputProps {
@@ -40,7 +41,7 @@ export default function ImageInput({ label, value, onChange, helper, required = 
       <div className="image-input__box">
         <div className="image-input__preview">
           {value ? (
-            <img src={value} alt={`${label} preview`} />
+            <img src={assetUrl(value)} alt={`${label} preview`} />
           ) : (
             <span className="image-input__placeholder">
               <ImagePlus size={26} aria-hidden="true" />

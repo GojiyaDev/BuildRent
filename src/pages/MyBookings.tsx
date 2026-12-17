@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { assetUrl } from '../utils/asset';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
@@ -223,7 +224,7 @@ export default function MyBookings() {
                       className="booking-item__media"
                       aria-label={`View booking ${booking.bookingNumber}`}
                     >
-                      <img src={booking.machine.image} alt={booking.machine.name} loading="lazy" />
+                      <img src={assetUrl(booking.machine.image)} alt={booking.machine.name} loading="lazy" />
                     </Link>
                     <div className="booking-item__body">
                       <div className="booking-item__head">

@@ -1,4 +1,5 @@
 import { ArrowRight, MapPin, Star } from 'lucide-react';
+import { assetUrl } from '../utils/asset';
 import { Link } from 'react-router-dom';
 import type { Booking, Machine } from '../types';
 import { formatINR } from '../utils/format';
@@ -18,7 +19,7 @@ export default function MachineCard({ machine, bookings }: MachineCardProps) {
   return (
     <article className="machine-card h-100">
       <Link to={detailPath} className="machine-card__media" aria-label={`View details for ${machine.name}`}>
-        <img src={machine.images[0]} alt={`${machine.name} construction equipment`} loading="lazy" />
+        <img src={assetUrl(machine.images[0])} alt={`${machine.name} construction equipment`} loading="lazy" />
         <span className="machine-card__status">
           <StatusBadge status={status} />
         </span>

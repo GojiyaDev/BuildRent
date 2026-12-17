@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { assetUrl } from '../utils/asset';
 import { Link } from 'react-router-dom';
 import { Eye, Pencil, Plus, Search, Trash2, Truck } from 'lucide-react';
 import EmptyState from '../components/EmptyState';
@@ -156,7 +157,7 @@ export default function AdminMachines() {
                     <tr key={machine.id}>
                       <td>
                         <div className="admin-machine-cell">
-                          <img src={machine.images[0]} alt="" />
+                          <img src={assetUrl(machine.images[0])} alt="" />
                           <div>
                             <strong>{machine.name}</strong>
                             <small>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { assetUrl } from '../utils/asset';
 import {
   ArrowRight,
   Award,
@@ -75,7 +76,7 @@ export default function About() {
           <div className="row g-5 align-items-center">
             <div className="col-lg-6">
               <div className="about-image about-image--main">
-                <img src="/images/site/engineers.webp" alt="BuildRent engineers reviewing a site plan" />
+                <img src={assetUrl('/images/site/engineers.webp')} alt="BuildRent engineers reviewing a site plan" />
                 <div className="about-image__badge">
                   <strong>15+</strong>
                   <span>Years powering projects</span>
@@ -174,7 +175,7 @@ export default function About() {
             </div>
             <div className="col-lg-6">
               <div className="about-image about-image--offset">
-                <img src="/images/site/workshop.webp" alt="BuildRent service yard with machines ready for dispatch" />
+                <img src={assetUrl('/images/site/workshop.webp')} alt="BuildRent service yard with machines ready for dispatch" />
                 <div className="about-image__caption">
                   <Wrench size={18} aria-hidden="true" /> Our service yard in Bhosari, Pune
                 </div>
@@ -203,7 +204,7 @@ export default function About() {
             </div>
             <div className="col-lg-6 order-lg-1">
               <div className="about-image">
-                <img src="/images/site/delivery.webp" alt="Excavator secured on a trailer for safe transport" />
+                <img src={assetUrl('/images/site/delivery.webp')} alt="Excavator secured on a trailer for safe transport" />
                 <div className="about-image__caption">
                   <ShieldCheck size={18} aria-hidden="true" /> Secure loading and transport checks on every dispatch
                 </div>

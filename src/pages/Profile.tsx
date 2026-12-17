@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
+import { assetUrl } from '../utils/asset';
 import { Link } from 'react-router-dom';
 import {
   AlertCircle,
@@ -567,7 +568,7 @@ export default function Profile() {
                       {recentBookings.map((booking) => (
                         <li key={booking.id}>
                           <Link to={`/my-bookings/${booking.id}`}>
-                            <img src={booking.machine.image} alt="" />
+                            <img src={assetUrl(booking.machine.image)} alt="" />
                             <span>
                               <strong>{booking.machine.name}</strong>
                               <small>

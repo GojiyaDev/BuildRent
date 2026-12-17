@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { assetUrl } from '../utils/asset';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -223,7 +224,7 @@ export default function MachineDetails() {
             <div className="machine-gallery">
               <div className="machine-gallery__main">
                 <img
-                  src={machine.images[activeImage] ?? machine.images[0]}
+                  src={assetUrl(machine.images[activeImage] ?? machine.images[0])}
                   alt={`${machine.name} — view ${activeImage + 1}`}
                 />
                 <span className="machine-gallery__status">
@@ -240,7 +241,7 @@ export default function MachineDetails() {
                     aria-label={`Show photo ${index + 1} of ${machine.images.length}`}
                     aria-pressed={index === activeImage}
                   >
-                    <img src={image} alt="" />
+                    <img src={assetUrl(image)} alt="" />
                   </button>
                 ))}
               </div>

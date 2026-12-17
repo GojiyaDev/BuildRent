@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
+import { assetUrl } from '../utils/asset';
 import { Pencil, Plus, Tags, Trash2 } from 'lucide-react';
 import EmptyState from '../components/EmptyState';
 import ImageInput from '../components/ImageInput';
@@ -155,7 +156,7 @@ export default function AdminCategories() {
                     <tr key={category.id}>
                       <td>
                         <div className="admin-machine-cell">
-                          <img src={category.image} alt="" className="admin-category-thumb" />
+                          <img src={assetUrl(category.image)} alt="" className="admin-category-thumb" />
                           <div>
                             <strong>{category.name}</strong>
                             <small>

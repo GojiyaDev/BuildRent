@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
+import { assetUrl } from '../utils/asset';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -395,7 +396,7 @@ export default function Home() {
                   to={`/machinery?category=${encodeURIComponent(item.name)}`}
                   className="category-tile"
                 >
-                  <img src={item.image} alt="" loading="lazy" aria-hidden="true" />
+                  <img src={assetUrl(item.image)} alt="" loading="lazy" aria-hidden="true" />
                   <span className="category-tile__overlay" aria-hidden="true" />
                   <span className="category-tile__content">
                     <strong>{item.name}</strong>
@@ -498,7 +499,7 @@ export default function Home() {
                 {popular.map((machine, index) => (
                   <Link to={`/machinery/${machine.id}`} className="popular-item" key={machine.id}>
                     <span className="popular-item__rank">0{index + 1}</span>
-                    <img src={machine.images[0]} alt={machine.name} loading="lazy" />
+                    <img src={assetUrl(machine.images[0])} alt={machine.name} loading="lazy" />
                     <span className="popular-item__body">
                       <span className="popular-item__cat">{machine.category}</span>
                       <strong>{machine.name}</strong>
@@ -557,7 +558,7 @@ export default function Home() {
               <div className="col-lg-3 col-md-6" key={service.title}>
                 <article className="service-card h-100">
                   <div className="service-card__media">
-                    <img src={service.image} alt="" loading="lazy" aria-hidden="true" />
+                    <img src={assetUrl(service.image)} alt="" loading="lazy" aria-hidden="true" />
                   </div>
                   <div className="service-card__body">
                     <h3>{service.title}</h3>
