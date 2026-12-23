@@ -60,6 +60,11 @@ body {
     font-size: 16px;
   }
 
+  /* Bootstrap g-5 rows use a 3rem gutter, which is wider than the phone side padding */
+  .row.g-5 {
+    --bs-gutter-x: 1.5rem;
+  }
+
   /* Touch targets of at least 44px */
   .icon-btn {
     width: 44px;
