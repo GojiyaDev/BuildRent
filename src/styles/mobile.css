@@ -1,0 +1,338 @@
+/* ============================================================
+   BuildRent — mobile responsive fixes
+   Loaded last so these rules win over the desktop styles.
+   ============================================================ */
+
+/* Long text must not push the layout sideways */
+body {
+  overflow-wrap: break-word;
+}
+
+.invoice-sheet,
+.booking-card,
+.surface-card,
+.admin-card,
+.modal-card__body,
+.profile-block dd,
+.booking-item__facts dd {
+  overflow-wrap: anywhere;
+}
+
+/* Scroll hint text: only on phones */
+.mobile-scroll-hint {
+  display: none;
+}
+
+/* Full-height layers use dvh where the browser supports it */
+@supports (height: 100dvh) {
+  .site-shell,
+  .admin-shell,
+  .admin-main,
+  .auth-page,
+  .admin-login,
+  .error-screen {
+    min-height: 100dvh;
+  }
+
+  .mobile-menu {
+    max-height: calc(100dvh - 66px);
+  }
+
+  .modal-card {
+    max-height: calc(100dvh - 24px);
+  }
+
+  .modal-layer,
+  .lightbox {
+    height: 100dvh;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* iPhone Safari zooms the page when a field with font size below 16px gets focus */
+  input.form-control,
+  select.form-select,
+  textarea.form-control,
+  .form-control,
+  .form-select,
+  .form-control-sm,
+  .form-select-sm {
+    font-size: 16px;
+  }
+
+  /* Touch targets of at least 44px */
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .filter-chip {
+    min-height: 36px;
+  }
+
+  .machine-card__tool {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* The heart and compare buttons sit top-right, so the category label moves to the bottom */
+  .machine-card__category {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+  }
+
+  /* Catalog toolbar: sort and filters use the full width */
+  .catalog-toolbar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .sort-control {
+    flex: 1 1 auto;
+  }
+
+  .sort-control .form-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Bottom fixed bars: safe area + stacking order */
+  .booking-sticky-bar {
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .compare-tray {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .compare-tray__thumbs img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .toast-stack {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  body:has(.compare-tray) .toast-stack {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+
+  body:has(.booking-sticky-bar) .toast-stack {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+
+  body:has(.booking-sticky-bar):has(.compare-tray) .toast-stack {
+    bottom: calc(148px + env(safe-area-inset-bottom));
+  }
+
+  body:has(.booking-sticky-bar) .compare-tray {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  body:has(.compare-tray) .site-footer {
+    padding-bottom: 76px;
+  }
+
+  body:has(.booking-sticky-bar) .site-footer {
+    padding-bottom: 84px;
+  }
+
+  /* Compare table: first column stays visible while the rest scrolls sideways */
+  .compare-table {
+    min-width: 620px;
+  }
+
+  .compare-table thead th {
+    min-width: 180px;
+  }
+
+  .compare-table th[scope='row'] {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 124px;
+    min-width: 124px;
+    box-shadow: 1px 0 0 var(--line);
+  }
+
+  .compare-table thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--bg-soft);
+  }
+
+  .mobile-scroll-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* Booking stepper: dots only, so all five steps fit on one row */
+  .stepper__label {
+    display: none;
+  }
+
+  .stepper__btn {
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 6px;
+  }
+
+  .stepper__dot {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Availability calendar */
+  .avail-cal {
+    padding: 10px;
+  }
+
+  .avail-cal__head strong {
+    font-size: 0.87rem;
+  }
+
+  .avail-cal__day {
+    min-height: 34px;
+    font-size: 0.8rem;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    padding: 10px;
+  }
+
+  .lightbox__img {
+    max-width: 96vw;
+    max-height: 74vh;
+  }
+
+  .lightbox__close {
+    top: 10px;
+    right: 10px;
+  }
+
+  .lightbox__nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox__nav--prev {
+    left: 6px;
+  }
+
+  .lightbox__nav--next {
+    right: 6px;
+  }
+
+  .lightbox__caption {
+    bottom: 10px;
+    width: 100%;
+    padding: 0 14px;
+    font-size: 0.8rem;
+  }
+
+  .share-row .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  /* Admin top bar: buttons use the full row */
+  .admin-topbar__right {
+    width: 100%;
+  }
+
+  .admin-topbar__right .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .admin-range {
+    flex-wrap: wrap;
+  }
+
+  .admin-toolbar__count {
+    white-space: normal;
+  }
+
+  /* Admin tables: first column sticks and the scrollbar is easy to see */
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding-bottom: 6px;
+  }
+
+  .table-responsive::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .table-responsive::-webkit-scrollbar-thumb {
+    background: #c3ccd6;
+    border-radius: 3px;
+  }
+
+  .admin-table th:first-child,
+  .admin-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #fff;
+    box-shadow: 1px 0 0 var(--line);
+  }
+
+  .admin-table thead th:first-child {
+    z-index: 2;
+    background: var(--bg-soft);
+  }
+}
+
+@media (max-width: 479.98px) {
+  /* Compact compare tray: thumbnails + button */
+  .compare-tray__text {
+    display: none;
+  }
+
+  .compare-tray__thumbs img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .compare-tray .btn {
+    padding: 8px 12px;
+  }
+
+  .filters-toggle {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .sort-control {
+    flex: 1 1 100%;
+  }
+
+  .admin-topbar__left {
+    width: 100%;
+  }
+
+  .admin-topbar__left > div {
+    min-width: 0;
+  }
+
+  .admin-topbar__left strong {
+    overflow-wrap: anywhere;
+  }
+
+  .toast-card__message {
+    font-size: 0.82rem;
+  }
+}

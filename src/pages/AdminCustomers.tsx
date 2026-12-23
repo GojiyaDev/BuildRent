@@ -108,8 +108,10 @@ export default function AdminCustomers() {
             }
           />
         ) : (
-          <div className="table-responsive">
-            <table className="table-custom admin-table">
+          <>
+            <p className="mobile-scroll-hint">Swipe sideways to see all columns. The customer column stays in place.</p>
+            <div className="table-responsive">
+              <table className="table-custom admin-table">
               <thead>
                 <tr>
                   <th>Customer</th>
@@ -150,8 +152,9 @@ export default function AdminCustomers() {
                   </tr>
                 ))}
               </tbody>
-            </table>
-          </div>
+              </table>
+            </div>
+          </>
         )}
       </div>
 

@@ -158,8 +158,10 @@ export default function AdminBookings() {
             }
           />
         ) : (
-          <div className="table-responsive">
-            <table className="table-custom admin-table admin-bookings-table">
+          <>
+            <p className="mobile-scroll-hint">Swipe sideways to see all columns. The booking column stays in place.</p>
+            <div className="table-responsive">
+              <table className="table-custom admin-table admin-bookings-table">
               <thead>
                 <tr>
                   <th>Booking</th>
@@ -218,8 +220,9 @@ export default function AdminBookings() {
                   );
                 })}
               </tbody>
-            </table>
-          </div>
+              </table>
+            </div>
+          </>
         )}
       </div>
     </div>

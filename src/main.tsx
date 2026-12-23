@@ -17,6 +17,7 @@ import './styles/invoice.css';
 import './styles/responsive.css';
 import './styles/print.css';
 import './styles/improvements.css';
+import './styles/mobile.css';
 import App from './App';
 import { initializeData } from './services/seed';
 

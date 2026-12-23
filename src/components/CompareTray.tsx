@@ -21,9 +21,7 @@ export default function CompareTray() {
           <img key={machine.id} src={assetUrl(machine.images[0])} alt={machine.name} title={machine.name} />
         ))}
       </div>
-      <span>
-        {selected.length} selected to compare
-      </span>
+      <span className="compare-tray__text">{selected.length} selected to compare</span>
       <div className="compare-tray__actions">
         <Link to="/compare" className="btn btn-brand btn-sm">
           <GitCompareArrows size={15} aria-hidden="true" /> Compare

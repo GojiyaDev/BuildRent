@@ -47,6 +47,7 @@ export default function Compare() {
             </div>
           ) : (
             <>
+              <p className="mobile-scroll-hint">Swipe sideways on the table to see every machine. The first column stays in place.</p>
               <div className="compare-table-wrap">
                 <table className="compare-table">
                   <thead>
