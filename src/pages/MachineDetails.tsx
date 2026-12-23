@@ -7,18 +7,25 @@ import {
   ArrowRight,
   CalendarDays,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Fuel,
   Gauge,
   MapPin,
+  Link2,
   Ruler,
+  Share2,
   ShieldCheck,
   Star,
   Timer,
   Weight,
+  X,
 } from 'lucide-react';
+import AvailabilityCalendar from '../components/AvailabilityCalendar';
 import EmptyState from '../components/EmptyState';
 import StatusBadge from '../components/StatusBadge';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { customerDetailsFromUser } from '../services/authService';
 import { getBookings } from '../services/bookingService';
@@ -45,6 +52,7 @@ export default function MachineDetails() {
   const { machineId } = useParams<{ machineId: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { toast } = useToast();
   const machines = useMemo(() => getMachines(), []);
   const bookings = useMemo(() => getBookings(), []);
   const machine = machines.find((item) => item.id === machineId);
@@ -57,8 +65,28 @@ export default function MachineDetails() {
   const [deliveryLocation, setDeliveryLocation] = useState(user?.city ?? '');
   const [additionalRequirements, setAdditionalRequirements] = useState('');
   const [formError, setFormError] = useState('');
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    if (!lightboxOpen || !machine) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLightboxOpen(false);
+      if (event.key === 'ArrowRight') setActiveImage((index) => (index + 1) % machine.images.length);
+      if (event.key === 'ArrowLeft') setActiveImage((index) => (index - 1 + machine.images.length) % machine.images.length);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [lightboxOpen, machine]);
+
+  useEffect(() => {
+    setLightboxOpen(false);
+    setCopied(false);
     setActiveImage(0);
     setStartDate(addDaysISO(todayISO(), 1));
     setEndDate(addDaysISO(todayISO(), 3));
@@ -100,6 +128,17 @@ export default function MachineDetails() {
     ? checkMachineAvailability(machine, startDate, endDate, bookings)
     : { available: false, reason: 'Select valid rental dates to check availability.', conflicts: [] };
   const reservedRanges = getReservedRanges(machine.id, bookings);
+  const shareUrl = window.location.href;
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast('Could not copy the link. Copy it from the address bar.', 'error');
+    }
+  };
 
   const handleStartChange = (value: string) => {
     setStartDate(value);
@@ -223,10 +262,17 @@ export default function MachineDetails() {
           <div className="machine-detail-top">
             <div className="machine-gallery">
               <div className="machine-gallery__main">
-                <img
-                  src={assetUrl(machine.images[activeImage] ?? machine.images[0])}
-                  alt={`${machine.name} — view ${activeImage + 1}`}
-                />
+                <button
+                  type="button"
+                  className="machine-gallery__open"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label={`Open larger photo of ${machine.name}`}
+                >
+                  <img
+                    src={assetUrl(machine.images[activeImage] ?? machine.images[0])}
+                    alt={`${machine.name} — view ${activeImage + 1}`}
+                  />
+                </button>
                 <span className="machine-gallery__status">
                   <StatusBadge status={status} />
                 </span>
@@ -270,6 +316,20 @@ export default function MachineDetails() {
                 </span>
               </div>
               <p className="machine-info__desc">{machine.description}</p>
+
+              <div className="share-row">
+                <button type="button" className="btn btn-outline-ink btn-sm" onClick={handleCopyLink}>
+                  <Link2 size={15} aria-hidden="true" /> {copied ? 'Link Copied' : 'Copy Link'}
+                </button>
+                <a
+                  className="btn btn-outline-ink btn-sm"
+                  href={`https://wa.me/?text=${encodeURIComponent(`${machine.name} for rent on BuildRent: ${shareUrl}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Share2 size={15} aria-hidden="true" /> Share on WhatsApp
+                </a>
+              </div>
 
               <div className="rate-grid">
                 {machine.hourlyPrice > 0 ? (
@@ -420,6 +480,8 @@ export default function MachineDetails() {
                     </ul>
                   </div>
                 ) : null}
+
+                <AvailabilityCalendar reservedRanges={reservedRanges} underMaintenance={isUnderMaintenance} />
 
                 <div className="row g-3">
                   <div className="col-sm-6">
@@ -579,6 +641,60 @@ export default function MachineDetails() {
           </div>
         </div>
       </section>
+
+      {lightboxOpen && machine.images.length > 0 ? (
+        <div
+          className="lightbox no-print"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${machine.name} photo viewer`}
+          onClick={() => setLightboxOpen(false)}
+        >
+          <button
+            type="button"
+            className="lightbox__close"
+            onClick={() => setLightboxOpen(false)}
+            aria-label="Close photo"
+          >
+            <X size={22} aria-hidden="true" />
+          </button>
+          {machine.images.length > 1 ? (
+            <button
+              type="button"
+              className="lightbox__nav lightbox__nav--prev"
+              onClick={(event) => {
+                event.stopPropagation();
+                setActiveImage((index) => (index - 1 + machine.images.length) % machine.images.length);
+              }}
+              aria-label="Previous photo"
+            >
+              <ChevronLeft size={24} aria-hidden="true" />
+            </button>
+          ) : null}
+          <img
+            className="lightbox__img"
+            src={assetUrl(machine.images[activeImage] ?? machine.images[0])}
+            alt={`${machine.name} — view ${activeImage + 1}`}
+            onClick={(event) => event.stopPropagation()}
+          />
+          {machine.images.length > 1 ? (
+            <button
+              type="button"
+              className="lightbox__nav lightbox__nav--next"
+              onClick={(event) => {
+                event.stopPropagation();
+                setActiveImage((index) => (index + 1) % machine.images.length);
+              }}
+              aria-label="Next photo"
+            >
+              <ChevronRight size={24} aria-hidden="true" />
+            </button>
+          ) : null}
+          <span className="lightbox__caption">
+            {machine.name} · Photo {activeImage + 1} of {machine.images.length}
+          </span>
+        </div>
+      ) : null}
     </>
   );
 }

@@ -17,6 +17,8 @@ export const KEYS = {
   bookingDraft: 'booking_draft',
   selectedMachine: 'selected_machine',
   checkoutBooking: 'checkout_booking',
+  favorites: 'favorites',
+  compare: 'compare',
 } as const;
 
 export type StorageKey = (typeof KEYS)[keyof typeof KEYS];
@@ -93,6 +95,21 @@ export function removeSession(key: StorageKey): void {
   } catch {
     // Ignore storage restrictions.
   }
+}
+
+/** Remove every BuildRent record from this browser and reload with the original demo data. */
+export function resetAllData(): void {
+  try {
+    Object.keys(localStorage)
+      .filter((key) => key.startsWith(PREFIX))
+      .forEach((key) => localStorage.removeItem(key));
+    Object.keys(sessionStorage)
+      .filter((key) => key.startsWith(PREFIX))
+      .forEach((key) => sessionStorage.removeItem(key));
+  } catch {
+    // Ignore storage restrictions.
+  }
+  window.location.reload();
 }
 
 export function uid(prefix: string): string {

@@ -7,6 +7,7 @@ import {
   LogOut,
   Menu,
   MessageSquare,
+  RefreshCcw,
   ShieldCheck,
   Tags,
   Truck,
@@ -17,6 +18,7 @@ import Logo from '../components/Logo';
 import { useAuth } from '../context/AuthContext';
 import { useConfirm } from '../context/ConfirmContext';
 import { useToast } from '../context/ToastContext';
+import { resetAllData } from '../services/storageService';
 import { initials } from '../utils/format';
 
 const ADMIN_LINKS = [
@@ -54,6 +56,19 @@ export default function AdminLayout() {
     adminLogout();
     toast('You have been logged out of the admin console.', 'info');
     navigate('/admin/login');
+  };
+
+  const handleReset = async () => {
+    const ok = await confirm({
+      title: 'Reset demo data?',
+      message:
+        'This deletes all machines, categories, bookings, payments, customers and inquiries in this browser. The original demo data loads again after the page reloads.',
+      confirmLabel: 'Reset Data',
+      cancelLabel: 'Cancel',
+      tone: 'danger',
+    });
+    if (!ok) return;
+    resetAllData();
   };
 
   return (
@@ -124,6 +139,9 @@ export default function AdminLayout() {
             <a href="/" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
               <ExternalLink size={15} aria-hidden="true" /> View Website
             </a>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={handleReset}>
+              <RefreshCcw size={15} aria-hidden="true" /> Reset Demo
+            </button>
             <button type="button" className="btn btn-outline-ink btn-sm" onClick={handleLogout}>
               <LogOut size={15} aria-hidden="true" /> Logout
             </button>

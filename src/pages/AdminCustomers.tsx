@@ -1,19 +1,22 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarDays, Eye, Mail, MapPin, Phone, Search, Users } from 'lucide-react';
+import { CalendarDays, Download, Eye, Mail, MapPin, Phone, Search, Users } from 'lucide-react';
 import EmptyState from '../components/EmptyState';
 import Modal from '../components/Modal';
 import StatusBadge from '../components/StatusBadge';
+import { useToast } from '../context/ToastContext';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { getUsers } from '../services/authService';
 import { getBookings } from '../services/bookingService';
 import type { User } from '../types';
+import { downloadCsv } from '../utils/csv';
 import { formatDate, formatINR, initials } from '../utils/format';
 
 export default function AdminCustomers() {
   usePageTitle('Manage Customers');
   const users = useMemo(() => getUsers(), []);
   const bookings = useMemo(() => getBookings(), []);
+  const { toast } = useToast();
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<User | null>(null);
 
@@ -39,6 +42,24 @@ export default function AdminCustomers() {
     ? bookings.filter((booking) => booking.customerId === selected.id)
     : [];
 
+  const handleExport = () => {
+    downloadCsv(`buildrent-customers-${new Date().toISOString().slice(0, 10)}.csv`, [
+      ['Name', 'Email', 'Mobile', 'Company', 'City', 'State', 'Joined', 'Bookings', 'Total spent (INR)'],
+      ...rows.map(({ user, bookings: customerBookings, totalSpent }) => [
+        `${user.firstName} ${user.lastName}`,
+        user.email,
+        user.mobile,
+        user.companyName,
+        user.city,
+        user.state,
+        user.createdAt.slice(0, 10),
+        customerBookings.length,
+        totalSpent,
+      ]),
+    ]);
+    toast(`Exported ${rows.length} ${rows.length === 1 ? 'customer' : 'customers'} to CSV.`, 'success');
+  };
+
   return (
     <div className="admin-page">
       <div className="admin-page-head">
@@ -62,6 +83,14 @@ export default function AdminCustomers() {
               aria-label="Search customers"
             />
           </div>
+          <button
+            type="button"
+            className="btn btn-outline-ink btn-sm"
+            onClick={handleExport}
+            disabled={rows.length === 0}
+          >
+            <Download size={15} aria-hidden="true" /> Export CSV
+          </button>
           <span className="admin-toolbar__count">
             {rows.length} of {users.length} customers
           </span>

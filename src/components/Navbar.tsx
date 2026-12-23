@@ -4,6 +4,7 @@ import {
   CalendarDays,
   ChevronDown,
   Clock,
+  Heart,
   LogOut,
   Mail,
   MapPin,
@@ -140,6 +141,9 @@ export default function Navbar() {
                     <Link to="/profile" className="user-menu__item" role="menuitem">
                       <UserRound size={16} aria-hidden="true" /> Profile
                     </Link>
+                    <Link to="/favorites" className="user-menu__item" role="menuitem">
+                      <Heart size={16} aria-hidden="true" /> Saved Machines
+                    </Link>
                     <Link to="/my-bookings" className="user-menu__item" role="menuitem">
                       <CalendarDays size={16} aria-hidden="true" /> My Bookings
                     </Link>
@@ -194,6 +198,9 @@ export default function Navbar() {
                     <div className="mobile-menu__row">
                       <Link to="/profile" className="btn btn-outline-light-soft">
                         Profile
+                      </Link>
+                      <Link to="/favorites" className="btn btn-outline-light-soft">
+                        Saved Machines
                       </Link>
                       <Link to="/my-bookings" className="btn btn-outline-light-soft">
                         My Bookings

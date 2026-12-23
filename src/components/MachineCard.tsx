@@ -1,9 +1,11 @@
-import { ArrowRight, MapPin, Star } from 'lucide-react';
+import { ArrowRight, GitCompareArrows, Heart, MapPin, Star } from 'lucide-react';
 import { assetUrl } from '../utils/asset';
 import { Link } from 'react-router-dom';
 import type { Booking, Machine } from '../types';
 import { formatINR } from '../utils/format';
 import { getOperationalStatus } from '../services/machineService';
+import { useShortlist } from '../context/ShortlistContext';
+import { useToast } from '../context/ToastContext';
 import StatusBadge from './StatusBadge';
 
 interface MachineCardProps {
@@ -15,9 +17,47 @@ export default function MachineCard({ machine, bookings }: MachineCardProps) {
   const status = getOperationalStatus(machine, bookings);
   const blocked = status === 'Under Maintenance';
   const detailPath = `/machinery/${machine.id}`;
+  const { isFavorite, isCompared, toggleFavorite, toggleCompare } = useShortlist();
+  const { toast } = useToast();
+  const favorite = isFavorite(machine.id);
+  const compared = isCompared(machine.id);
+
+  const handleFavorite = () => {
+    const added = toggleFavorite(machine.id);
+    toast(added ? `${machine.name} saved to your list.` : `${machine.name} removed from your list.`, 'success');
+  };
+
+  const handleCompare = () => {
+    const result = toggleCompare(machine.id);
+    if (result === 'full') {
+      toast('You can compare up to 3 machines. Remove one from the compare bar first.', 'info');
+    }
+  };
 
   return (
     <article className="machine-card h-100">
+      <div className="machine-card__tools">
+        <button
+          type="button"
+          className={`machine-card__tool${favorite ? ' is-active' : ''}`}
+          onClick={handleFavorite}
+          aria-pressed={favorite}
+          aria-label={favorite ? `Remove ${machine.name} from saved machines` : `Save ${machine.name}`}
+          title={favorite ? 'Remove from saved' : 'Save machine'}
+        >
+          <Heart size={17} fill={favorite ? 'currentColor' : 'none'} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className={`machine-card__tool${compared ? ' is-active' : ''}`}
+          onClick={handleCompare}
+          aria-pressed={compared}
+          aria-label={compared ? `Remove ${machine.name} from comparison` : `Add ${machine.name} to comparison`}
+          title={compared ? 'Remove from compare' : 'Add to compare'}
+        >
+          <GitCompareArrows size={17} aria-hidden="true" />
+        </button>
+      </div>
       <Link to={detailPath} className="machine-card__media" aria-label={`View details for ${machine.name}`}>
         <img src={assetUrl(machine.images[0])} alt={`${machine.name} construction equipment`} loading="lazy" />
         <span className="machine-card__status">

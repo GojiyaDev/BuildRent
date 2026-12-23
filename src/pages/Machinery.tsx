@@ -43,6 +43,7 @@ export default function Machinery() {
   const cities = useMemo(() => getCities(machines), [machines]);
   const [showFilters, setShowFilters] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [searchInput, setSearchInput] = useState(searchParams.get('q') ?? '');
 
   const daysParam = parseNumber(searchParams.get('days'));
   const filters: MachineFilters = {
@@ -58,6 +59,26 @@ export default function Machinery() {
   };
 
   const queryString = searchParams.toString();
+
+  // Keep the search box in sync when filters are cleared from a chip or the reset button.
+  useEffect(() => {
+    setSearchInput(searchParams.get('q') ?? '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queryString]);
+
+  // Wait for a short pause in typing before filtering.
+  useEffect(() => {
+    const current = searchParams.get('q') ?? '';
+    if (searchInput === current) return undefined;
+    const timer = window.setTimeout(() => {
+      const next = new URLSearchParams(searchParams);
+      if (searchInput === '') next.delete('q');
+      else next.set('q', searchInput);
+      setSearchParams(next, { replace: true });
+    }, 250);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchInput]);
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
@@ -187,8 +208,8 @@ export default function Machinery() {
                       id="filter-q"
                       className="form-control"
                       placeholder="Excavator, JCB, BR-M-001…"
-                      value={filters.q}
-                      onChange={(event) => updateParam('q', event.target.value)}
+                      value={searchInput}
+                      onChange={(event) => setSearchInput(event.target.value)}
                     />
                   </div>
                 </div>

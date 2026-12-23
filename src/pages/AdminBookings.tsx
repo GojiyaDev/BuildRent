@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarX2, Search } from 'lucide-react';
+import { ArrowRight, CalendarX2, Download, Search } from 'lucide-react';
 import EmptyState from '../components/EmptyState';
 import StatusBadge from '../components/StatusBadge';
+import { useToast } from '../context/ToastContext';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { getBookings, getOutstandingBalance } from '../services/bookingService';
 import type { BookingStatus, PaymentStatus } from '../types';
+import { downloadCsv } from '../utils/csv';
 import { formatDate, formatINR } from '../utils/format';
 
 const BOOKING_STATUSES: BookingStatus[] = ['Pending', 'Confirmed', 'In Progress', 'Completed', 'Cancelled'];
@@ -14,6 +16,7 @@ const PAYMENT_STATUSES: PaymentStatus[] = ['Pending', 'Paid', 'Failed', 'Partial
 export default function AdminBookings() {
   usePageTitle('Manage Bookings');
   const bookings = useMemo(() => getBookings(), []);
+  const { toast } = useToast();
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('');
   const [payment, setPayment] = useState('');
@@ -32,6 +35,46 @@ export default function AdminBookings() {
     if (payment && booking.paymentStatus !== payment) return false;
     return true;
   });
+
+  const handleExport = () => {
+    downloadCsv(`buildrent-bookings-${new Date().toISOString().slice(0, 10)}.csv`, [
+      [
+        'Booking number',
+        'Booked on',
+        'Customer',
+        'Email',
+        'Company',
+        'Machine',
+        'Machine ID',
+        'Start date',
+        'End date',
+        'Days',
+        'Total (INR)',
+        'Paid (INR)',
+        'Outstanding (INR)',
+        'Payment status',
+        'Booking status',
+      ],
+      ...filtered.map((booking) => [
+        booking.bookingNumber,
+        booking.createdAt.slice(0, 10),
+        booking.customer.fullName,
+        booking.customer.email,
+        booking.customer.companyName,
+        booking.machine.name,
+        booking.machine.id,
+        booking.rental.startDate,
+        booking.rental.endDate,
+        booking.rental.rentalDays,
+        booking.pricing.total,
+        booking.amountPaid,
+        getOutstandingBalance(booking),
+        booking.paymentStatus,
+        booking.status,
+      ]),
+    ]);
+    toast(`Exported ${filtered.length} ${filtered.length === 1 ? 'booking' : 'bookings'} to CSV.`, 'success');
+  };
 
   return (
     <div className="admin-page">
@@ -82,6 +125,14 @@ export default function AdminBookings() {
               </option>
             ))}
           </select>
+          <button
+            type="button"
+            className="btn btn-outline-ink btn-sm"
+            onClick={handleExport}
+            disabled={filtered.length === 0}
+          >
+            <Download size={15} aria-hidden="true" /> Export CSV
+          </button>
           <span className="admin-toolbar__count">
             {filtered.length} of {bookings.length} bookings
           </span>

@@ -16,6 +16,7 @@ import './styles/admin.css';
 import './styles/invoice.css';
 import './styles/responsive.css';
 import './styles/print.css';
+import './styles/improvements.css';
 import App from './App';
 import { initializeData } from './services/seed';
 
@@ -31,3 +32,12 @@ initializeData()
       </StrictMode>,
     );
   });
+
+// Register the service worker for offline use in the production build only.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch((error) => {
+      console.warn('Service worker registration failed:', error);
+    });
+  });
+}

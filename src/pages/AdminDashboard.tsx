@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertCircle,
@@ -32,6 +32,7 @@ export default function AdminDashboard() {
   const bookings = useMemo(() => getBookings(), []);
   const users = useMemo(() => getUsers(), []);
   const inquiries = useMemo(() => getInquiries(), []);
+  const [rangeMonths, setRangeMonths] = useState(6);
 
   const statusCounts = useMemo(() => {
     const counts = { Available: 0, Rented: 0, 'Under Maintenance': 0 };
@@ -48,8 +49,8 @@ export default function AdminDashboard() {
 
   const monthly = useMemo(() => {
     const now = new Date();
-    const months = Array.from({ length: 6 }, (_, index) => {
-      const date = new Date(now.getFullYear(), now.getMonth() - (5 - index), 1);
+    const months = Array.from({ length: rangeMonths }, (_, index) => {
+      const date = new Date(now.getFullYear(), now.getMonth() - (rangeMonths - 1 - index), 1);
       return {
         key: `${date.getFullYear()}-${date.getMonth()}`,
         label: date.toLocaleDateString('en-IN', { month: 'short' }),
@@ -69,7 +70,7 @@ export default function AdminDashboard() {
     });
     const max = Math.max(...months.map((item) => item.revenue), 1);
     return { months, max };
-  }, [bookings]);
+  }, [bookings, rangeMonths]);
 
   const recentBookings = bookings.slice(0, 5);
   const pendingList = bookings
@@ -129,12 +130,25 @@ export default function AdminDashboard() {
           <div className="admin-card h-100">
             <div className="admin-card__head">
               <div>
-                <h2>Revenue — last 6 months</h2>
+                <h2>Revenue — last {rangeMonths} months</h2>
                 <p>Collected amount on bookings created in each month, excluding cancelled bookings.</p>
               </div>
-              <span className="pill-soft">
-                <TrendingUp size={14} aria-hidden="true" /> {formatINR(monthly.months.reduce((sum, m) => sum + m.revenue, 0))}
-              </span>
+              <div className="admin-range">
+                <label htmlFor="revenue-range">Range</label>
+                <select
+                  id="revenue-range"
+                  className="form-select form-select-sm"
+                  value={rangeMonths}
+                  onChange={(event) => setRangeMonths(Number(event.target.value))}
+                >
+                  <option value={3}>3 months</option>
+                  <option value={6}>6 months</option>
+                  <option value={12}>12 months</option>
+                </select>
+                <span className="pill-soft">
+                  <TrendingUp size={14} aria-hidden="true" /> {formatINR(monthly.months.reduce((sum, m) => sum + m.revenue, 0))}
+                </span>
+              </div>
             </div>
             <div className="chart" role="img" aria-label="Bar chart of collected revenue for the last six months">
               {monthly.months.map((month) => (

@@ -1097,6 +1097,18 @@ export default function Booking() {
           ) : null}
         </div>
       </section>
+
+      {machine && pricing ? (
+        <div className="booking-sticky-bar no-print" role="status" aria-label="Booking total">
+          <div>
+            <span>Total payable · Step {step} of 5</span>
+            <strong>{formatINR(pricing.total)}</strong>
+          </div>
+          <span className="pill-soft">
+            {pricing.rentalDays} {pricing.rentalDays === 1 ? 'day' : 'days'}
+          </span>
+        </div>
+      ) : null}
     </>
   );
 }
